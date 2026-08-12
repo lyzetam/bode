@@ -34,7 +34,7 @@
 <body>
 
 <h1>Bodē Privacy Policy</h1>
-<p class="updated">Last updated: 8 August 2026</p>
+<p class="updated">Last updated: 12 August 2026</p>
 
 <h2>What Bodē reads</h2>
 <p>With your explicit permission, granted through Apple's standard Health access
@@ -44,29 +44,81 @@ that access at any time in your iPhone's Settings app, under Health → Data
 Access &amp; Devices → Bodē.</p>
 
 <h2>Where your data goes</h2>
-<p>Bodē does not operate a server, a cloud service, or a database of its own.
-The only place your Health data can go is a destination you configure yourself
-inside the app — the address of a server you run and control. Data is sent
-directly from your iPhone to that address over an encrypted HTTPS connection.
-Bodē's developer never receives, stores, sees, or has access to your Health data
-at any point.</p>
-<p>If you have not configured a destination, Bodē does not send your data
-anywhere. You can still use the app to browse your Health data locally on your
-device.</p>
+<p>By default, nowhere. Bodē reads your Health data on your iPhone and it stays
+there. Every chart, figure and comparison you see is worked out on the device.</p>
+<p>Two things can send data off your iPhone, and both are off until you switch
+them on:</p>
+<ol>
+  <li>A destination you configure yourself — the address of a server you run and
+      control. Data goes directly from your iPhone to that address over an
+      encrypted HTTPS connection.</li>
+  <li>The optional AI features described below, which send a small amount of
+      already-computed text to an AI provider you choose.</li>
+</ol>
+<p>LZ TECHNOLOGY LLC does not operate a server that receives your Health data,
+and never receives, stores, sees, or has access to it.</p>
+
+<h2>The optional AI features</h2>
+<p>Bodē can write a short plain-English paragraph about your own figures, and can
+answer questions about them. These features are <strong>off until you turn them
+on</strong>, and the rest of the app works exactly the same whether you do or
+not. There are three ways they can run, and they differ in where the work
+happens.</p>
+
+<p><strong>On your iPhone.</strong> Bodē can use Apple Intelligence, which runs on
+the device itself. Nothing leaves your iPhone. This works only on iPhone models
+that support Apple Intelligence.</p>
+
+<p><strong>With your own API key.</strong> You can enter an API key for Anthropic,
+OpenAI, or a server of your own, and Bodē will send to that provider on your
+behalf. Before the first time this happens, Bodē shows you the exact text it is
+about to send and names who will receive it. You accept it or you don't.</p>
+
+<p><strong>What is actually sent, in both remote cases.</strong> For a paragraph:
+only the sentences Bodē has already worked out on your iPhone — for example
+<em>"Usually 6,189–11,925 a day"</em>. Roughly a hundred characters. For a
+question: what you typed, plus the list of things Bodē is willing to look up for
+the model. When the model asks Bodē to look something up, the answer to that one
+lookup is sent back to it: a figure or two about the metric in question.</p>
+
+<p><strong>What is never sent:</strong> your individual readings, your full
+history, the dates and times behind a figure, the devices or apps that recorded
+your data, your name, your age, or anything else that identifies you. The model
+is not given your health data and has no way to ask for it — only for the
+specific, already-computed figures listed above.</p>
+
+<p>Once your data reaches a provider you chose, what happens to it is governed by
+that provider's terms, not by this policy. LZ TECHNOLOGY LLC does not receive,
+store, or have access to any of it.</p>
+
+<h2>Bodē is not a medical device</h2>
+<p>Bodē describes what your devices recorded. It does not give medical advice,
+does not diagnose, and cannot tell you whether a reading is good, bad, normal or
+concerning. If you ask it a question of that kind it will say so and show you the
+figures instead. For anything that needs judgement, speak to a doctor or another
+clinician.</p>
+
+<h2>Purchases</h2>
+<p>Any purchase in Bodē is handled entirely by Apple through the App Store. LZ
+TECHNOLOGY LLC never receives or sees your payment card, billing address, or
+Apple Account details.</p>
 
 <h2>No third parties, no analytics, no advertising</h2>
 <p>Bodē contains no third-party analytics SDKs, no advertising frameworks, and no
 crash-reporting services that transmit data off your device. Your Health data is
-never sold, shared with data brokers, or used to build advertising profiles — by
-Bodē or by anyone else, because Bodē has no mechanism to share it with anyone but
-the destination you specify.</p>
+never sold, shared with data brokers, or used to build advertising profiles.
+Bodē has no mechanism to send anything anywhere except the two destinations
+described above, both of which you choose and switch on yourself.</p>
 
 <h2>Data retention on your device</h2>
 <p>Bodē keeps a small amount of local state on your iPhone to do its job: sync
 progress markers (so it knows which records it has already sent), a queue of
-records waiting to be sent if your destination server was unreachable, and your
-configured server address. None of this is transmitted anywhere except to the
-destination server you set.</p>
+records waiting to be sent if your destination server was unreachable, your
+configured server address, and — if you use the AI features — any API key you
+entered, held in the iPhone's Keychain, and your recent questions and answers.
+None of this is transmitted anywhere except to the destinations you set. Turning
+off an AI feature deletes the key it was using; you can clear the questions and
+answers at any time.</p>
 
 <h2>How to delete your data</h2>
 <p>Because Bodē does not retain your data on any server it operates, there is no
