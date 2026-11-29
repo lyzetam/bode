@@ -46,8 +46,8 @@ Access &amp; Devices → Bodē.</p>
 <h2>Where your data goes</h2>
 <p>By default, nowhere. Bodē reads your Health data on your iPhone and it stays
 there. Every chart, figure and comparison you see is worked out on the device.</p>
-<p>Three things can send data off your iPhone, and all three are off until you
-switch them on:</p>
+<p>Three things can send your Health data, or questions about it, off your
+iPhone, and all three are off until you switch them on:</p>
 <ol>
   <li>A destination you configure yourself — the address of a server you run and
       control. Data goes directly from your iPhone to that address over an
@@ -84,10 +84,10 @@ key to enter: LZ TECHNOLOGY LLC holds the key, on a relay server at
 <em>bode-relay.landryzetam.net</em>. Your request goes from your iPhone to the
 relay over an encrypted connection. The relay passes it to Anthropic, the company
 that makes Claude, and hands Anthropic's reply back to your iPhone. Before the
-first request goes, Bodē explains this route and asks for your agreement. This
-is the only part of Bodē that goes through a server
-LZ TECHNOLOGY LLC runs. Your own key, or the model on your iPhone, skips the
-relay entirely.</p>
+first request goes, Bodē explains this route and asks for your agreement. Apart
+from purchase confirmations, described under Purchases, this is the only part of
+Bodē that goes through a server LZ TECHNOLOGY LLC runs. With your own key, or the
+model on your iPhone, your questions and figures never go through the relay.</p>
 
 <p><strong>What is actually sent, whenever it leaves your iPhone.</strong> The same
 for your own key and for Bodē AI. For a paragraph: only the sentences Bodē has
@@ -120,10 +120,11 @@ how your monthly allowance is counted: a random installation number the relay
 made up when Bodē first connected, which Claude model answered, how many tokens
 (pieces of words) were processed, an estimate of what the call cost, whether it
 worked, and when. To prove that requests come from a genuine copy of Bodē, it
-keeps a public key that Apple's App Attest service vouched for. If you subscribe,
-it keeps Apple's signed confirmation of the purchase — the product, Apple's
-transaction number for it, and its purchase and expiry dates — and a note of each
-renewal, refund or cancellation notice Apple sends about it. None of this
+keeps a public key that Apple's App Attest service vouched for. When Bodē tells
+it about a purchase (see Purchases below), it keeps Apple's signed confirmation
+of it — the product, Apple's transaction number for it, and its purchase and
+expiry dates — and a note of each renewal, refund or cancellation notice Apple
+sends about it. None of this
 contains your Health data. These records have no set expiry; backups of them are
 deleted after 14 days.</p>
 
@@ -158,27 +159,36 @@ clinician.</p>
 <h2>Purchases</h2>
 <p>Any purchase in Bodē is handled entirely by Apple through the App Store. LZ
 TECHNOLOGY LLC never receives or sees your payment card, billing address, or
-Apple Account details. For Bodē AI, the relay receives only Apple's signed
-confirmation that the subscription was bought, as described above.</p>
+Apple Account details.</p>
+<p>If you subscribe to Bodē AI, Bodē sends Apple's signed confirmation of the
+subscription to the relay, so the relay knows to give you the subscriber's
+allowance. In the current version of Bodē, it does the same for every purchase,
+including Connect your own key, even if you never use Bodē AI: the first time,
+your iPhone also registers with the relay through Apple's App Attest service and
+is given a random installation number, and Bodē sends the confirmation again
+each time the app starts. Only Apple's confirmation and the App Attest key are
+sent — none of your Health data, questions or figures — and the relay keeps them
+as described above.</p>
 
 <h2>No analytics, no advertising, no data sales</h2>
 <p>Bodē contains no third-party analytics SDKs, no advertising frameworks, and no
 crash-reporting services that transmit data off your device. Your Health data is
 never sold, shared with data brokers, or used to build advertising profiles.
 Bodē has no mechanism to send anything anywhere except the destinations described
-above — your own server, the AI provider your own key belongs to, or Bodē AI's
-relay and Anthropic behind it — each of which you choose and switch on
-yourself.</p>
+above — your own server, the AI provider your own key belongs to, and Bodē's
+relay with Anthropic behind it. The relay hears from Bodē only when you use
+Bodē AI, or about a purchase as described under Purchases.</p>
 
 <h2>Data retention on your device</h2>
 <p>Bodē keeps a small amount of local state on your iPhone to do its job: sync
 progress markers (so it knows which records it has already sent), a queue of
 records waiting to be sent if your destination server was unreachable, your
 configured server address, and — if you use the AI features — any API key you
-entered, held in the iPhone's Keychain, or for Bodē AI the random installation
-number the relay gave it, and your recent questions and answers. None of this is
-transmitted anywhere except to the destinations you set. Turning off an AI
-feature deletes the key it was using, or for Bodē AI the installation number; you
+entered, held in the iPhone's Keychain; the random installation number the
+relay gave it, if it has one; and your recent questions and answers. None of this
+is transmitted anywhere except as described above. Turning off an AI feature
+deletes the key it was using, or for Bodē AI the installation number, though
+Bodē is given one again the next time it tells the relay about a purchase. You
 can clear the questions and answers at any time.</p>
 
 <h2>How to delete your data</h2>
@@ -186,19 +196,24 @@ can clear the questions and answers at any time.</p>
 Health data, so there is no remote account or copy of your Health data to request
 deletion from. To remove Bodē's access and local data:</p>
 <ol>
-  <li>Delete the app from your iPhone, which removes all local app data — sync
-      state, queued records, saved server address.</li>
+  <li>Delete the app from your iPhone, which removes its local app data — sync
+      state, queued records, saved server address. Items held in the iPhone's
+      Keychain, such as an API key or the relay's installation number, can
+      outlast the app on iOS, so turn the AI feature off in Bodē first to remove
+      them.</li>
   <li>Optionally revoke Health access beforehand at Settings → Health → Data
       Access &amp; Devices → Bodē → Remove All Data Access.</li>
 </ol>
 <p>Any data already delivered to your own server is governed by whatever
 retention and deletion practices you have set up on that server — since it is
 your server, you control that data directly.</p>
-<p>If you have used Bodē AI, the relay still holds the usage and purchase records
-described above. They contain no Health data and nothing that names you, and
+<p>If the relay has heard from your iPhone — because you used Bodē AI, or about a
+purchase as described under Purchases — it still holds the usage and purchase
+records described above. They contain no Health data and nothing that names you, and
 Bodē does not show the installation number, so LZ TECHNOLOGY LLC cannot pick out
 your records from your name or email address. Turning off Bodē AI deletes the
-installation number from your iPhone, and the relay stops hearing from it.</p>
+installation number from your iPhone; after that the relay hears from your iPhone
+again only when Bodē tells it about a purchase.</p>
 
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:info@lztechnology.io">info@lztechnology.io</a></p>
